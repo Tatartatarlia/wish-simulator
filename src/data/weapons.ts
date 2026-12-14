@@ -115,7 +115,6 @@ export const LIMITED_FOUR_WEAPONS: readonly string[] = [
   '新枝',
   '凝雪沉心',
   '柔风游弦',
-  '桑风游弦',
 ]
 
 export const WEAPON_TYPES: Readonly<Record<string, string>> = {
@@ -242,13 +241,12 @@ export const WEAPON_TYPES: Readonly<Record<string, string>> = {
   测距规: '弓',
   缀花之翎: '弓',
   柔风游弦: '弓',
-  桑风游弦: '弓',
 }
 
 export const defaultWeaponPool: WeaponPoolConfig = {
   eventName: '神铸赋形',
   upFives: ['银昼', '春潮'],
-  upFours: ['桑风游弦', '匣里龙吟', '雨裁', '西风长枪', '祭礼残章'],
+  upFours: ['柔风游弦', '匣里龙吟', '雨裁', '西风长枪', '祭礼残章'],
   charted: null,
 }
 
