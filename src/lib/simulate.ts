@@ -186,24 +186,24 @@ function testConstellationCap(): void {
 function testWeaponBanner(): void {
   const plain = buildWeaponPool(defaultWeaponPool, emptyRosterEdits(), fourStarRoster())
   assert(plain.charted === null, '默认不应事先定轨')
-  assert(plain.upFives[0] === '朏魄含光' && plain.upFives[1] === '霜结的誓金枝', '五星 UP 应为朏魄含光和霜结的誓金枝')
+  assert(plain.upFives[0] === '银昼' && plain.upFives[1] === '春潮', '五星 UP 应为银昼和春潮')
   const uncharted = pullWeaponOnce(createWeaponState(), createWishState(), plain, () => 0)
-  assert(uncharted.result.name === '朏魄含光' && uncharted.result.fiveKind === 'up', '没有定轨时，自然 UP 仍记为 UP')
+  assert(uncharted.result.name === '银昼' && uncharted.result.fiveKind === 'up', '没有定轨时，自然 UP 仍记为 UP')
   assert(uncharted.weaponState.fatePoints === 0, '没有定轨时不累积命定值')
 
-  const pool = buildWeaponPool({ ...defaultWeaponPool, charted: '霜结的誓金枝' }, emptyRosterEdits(), fourStarRoster())
+  const pool = buildWeaponPool({ ...defaultWeaponPool, charted: '春潮' }, emptyRosterEdits(), fourStarRoster())
   let weapons = createWeaponState()
   let characters = createWishState()
   const step = pullWeaponOnce(weapons, characters, pool, () => 0)
   weapons = step.weaponState
   characters = step.characterState
-  assert(step.result.name === '朏魄含光', '未满命定时，随机数 0 应抽到第一件 UP')
+  assert(step.result.name === '银昼', '未满命定时，随机数 0 应抽到第一件 UP')
   assert(step.result.fiveKind === 'lost', '定轨后，不是定轨武器的五星应记为歪')
   assert(weapons.fatePoints === 1, '一把非定轨五星后命定值应为 1')
   assert(characters.totalPulls === 0 && characters.fivePity === 0, '武器池抽卡不应改角色池保底')
-  assert(characters.ownedWeapons.find((item) => item.name === '朏魄含光')?.copies === 1, '朏魄含光应记入仓库')
+  assert(characters.ownedWeapons.find((item) => item.name === '银昼')?.copies === 1, '银昼应记入仓库')
   const charted = pullWeaponOnce(weapons, characters, pool, () => 0)
-  assert(charted.result.name === '霜结的誓金枝' && charted.result.fiveKind === 'charted', '命定值满后应定轨出霜结的誓金枝')
+  assert(charted.result.name === '春潮' && charted.result.fiveKind === 'charted', '命定值满后应定轨出春潮')
   assert(charted.weaponState.fatePoints === 0, '抽到定轨武器后命定值归零')
 
   let bag = createWishState()
@@ -226,19 +226,19 @@ function testWeaponBanner(): void {
 function testWeaponRoster(): void {
   const edits = emptyRosterEdits()
   const pool = buildWeaponPool(defaultWeaponPool, edits, fourStarRoster())
-  assert(defaultWeaponPool.upFives.join(',') === '朏魄含光,霜结的誓金枝', '默认五星 UP 应为朏魄含光和霜结的誓金枝')
-  assert(defaultWeaponPool.upFours.join(',') === '便携动力锯,测距规,祭礼剑,西风长枪,昭心', '默认四星 UP 应为便携动力锯、测距规、祭礼剑、西风长枪、昭心')
+  assert(defaultWeaponPool.upFives.join(',') === '银昼,春潮', '默认五星 UP 应为银昼和春潮')
+  assert(defaultWeaponPool.upFours.join(',') === '桑风游弦,匣里龙吟,雨裁,西风长枪,祭礼残章', '默认四星 UP 应为桑风游弦、匣里龙吟、雨裁、西风长枪、祭礼残章')
   assert(STANDARD_FIVE_WEAPONS.length === 10, '常驻五星武器应为 10 件')
-  assert(LIMITED_FIVE_WEAPONS.length === 65, '限定五星武器数量')
-  assert(LIMITED_FOUR_WEAPONS.length === 27, '限定四星武器数量')
-  assert(selectableFiveWeapons(edits).length === 75, '五星 UP 应能选到全部常驻和限定')
-  assert(selectableFourWeapons(edits).includes('暗巷闪光') && selectableFourWeapons(edits).includes('祭礼剑'), '四星 UP 应能选常驻和限定')
-  assert(!pool.standardFives.includes('雾切之回光') && !pool.standardFives.includes('灾悔') && !pool.standardFives.includes('星锋剑'), '限定五星不应进入常驻歪池')
+  assert(LIMITED_FIVE_WEAPONS.length === 67, '限定五星武器数量')
+  assert(LIMITED_FOUR_WEAPONS.length === 28, '限定四星武器数量')
+  assert(selectableFiveWeapons(edits).length === 77, '五星 UP 应能选到全部常驻和限定')
+  assert(selectableFourWeapons(edits).includes('暗巷闪光') && selectableFourWeapons(edits).includes('祭礼剑') && selectableFourWeapons(edits).includes('桑风游弦'), '四星 UP 应能选常驻和限定')
+  assert(!pool.standardFives.includes('雾切之回光') && !pool.standardFives.includes('灾悔') && !pool.standardFives.includes('星锋剑') && !pool.standardFives.includes('银昼') && !pool.standardFives.includes('春潮'), '限定五星不应进入常驻歪池')
   assert(pool.standardFives.includes('风鹰剑'), '没被选为 UP 的常驻五星仍在歪池')
-  assert(!pool.offBannerWeapons.includes('暗巷闪光') && !pool.offBannerWeapons.includes('弥坚骨'), '限定四星不应进入常驻四星池')
-  assert(pool.offBannerWeapons.includes('匣里龙吟'), '没被选为 UP 的常驻四星仍在武器池')
+  assert(!pool.offBannerWeapons.includes('暗巷闪光') && !pool.offBannerWeapons.includes('弥坚骨') && !pool.offBannerWeapons.includes('桑风游弦'), '限定四星不应进入常驻四星池')
+  assert(pool.offBannerWeapons.includes('祭礼剑') && !pool.offBannerWeapons.includes('匣里龙吟'), '没被选为 UP 的常驻四星仍在武器池')
   const characterWeapons = buildPool(defaultPool, fourStarRoster(), edits).fourWeapons
-  assert(!characterWeapons.includes('暗巷闪光') && !characterWeapons.includes('弥坚骨'), '限定四星不应出现在角色池')
+  assert(!characterWeapons.includes('暗巷闪光') && !characterWeapons.includes('弥坚骨') && !characterWeapons.includes('桑风游弦'), '限定四星不应出现在角色池')
   const promoted = buildWeaponPool({ ...defaultWeaponPool, upFives: ['风鹰剑', '雾切之回光'] }, edits, fourStarRoster())
   assert(!promoted.standardFives.includes('风鹰剑') && !promoted.standardFives.includes('雾切之回光') && promoted.standardFives.includes('天空之刃'), '选为 UP 的常驻五星要离开歪池，限定五星仍然不进歪池')
 }
@@ -260,16 +260,16 @@ function testDeletedFourReturns(): void {
   const edited = registerFourCharacter(emptyRosterEdits(), catalog, { name: '米卡', title: '改过的称号', element: '冰' })
   assert(!edited.ok, '默认四星的称号不能修改')
 
-  const removedWeapon = deleteWeapon(emptyRosterEdits(), defaultWeaponPool, '匣里龙吟')
-  assert(removedWeapon.ok, '应能删除非 UP 武器匣里龙吟')
+  const removedWeapon = deleteWeapon(emptyRosterEdits(), defaultWeaponPool, '祭礼剑')
+  assert(removedWeapon.ok, '应能删除非 UP 武器祭礼剑')
   if (!removedWeapon.ok) return
-  assert(!fourStarWeapons(removedWeapon.edits).includes('匣里龙吟'), '删除后匣里龙吟不应留在武器池')
-  const restoredWeapon = addWeapon(removedWeapon.edits, catalog, '匣里龙吟', 4)
-  assert(restoredWeapon.ok, '应能把匣里龙吟加回')
+  assert(!fourStarWeapons(removedWeapon.edits).includes('祭礼剑'), '删除后祭礼剑不应留在武器池')
+  const restoredWeapon = addWeapon(removedWeapon.edits, catalog, '祭礼剑', 4)
+  assert(restoredWeapon.ok, '应能把祭礼剑加回')
   if (!restoredWeapon.ok) return
-  assert(fourStarWeapons(restoredWeapon.edits).includes('匣里龙吟'), '加回后匣里龙吟应回到武器池')
-  assert(!restoredWeapon.edits.removedWeapons.includes('匣里龙吟'), '加回后不应继续留在武器删除名单')
-  assert(buildPool(defaultPool, extra, restoredWeapon.edits).fourWeapons.includes('匣里龙吟'), '角色池的四星武器也应恢复')
+  assert(fourStarWeapons(restoredWeapon.edits).includes('祭礼剑'), '加回后祭礼剑应回到武器池')
+  assert(!restoredWeapon.edits.removedWeapons.includes('祭礼剑'), '加回后不应继续留在武器删除名单')
+  assert(buildPool(defaultPool, extra, restoredWeapon.edits).fourWeapons.includes('祭礼剑'), '角色池的四星武器也应恢复')
 }
 
 function testBuiltinTitles(): void {

@@ -42,6 +42,7 @@ export const LIMITED_FIVE_WEAPONS: readonly string[] = [
   '焚曜千阳',
   '狼的武功歌',
   '超越之匙',
+  '春潮',
   '贯虹之槊',
   '护摩之杖',
   '薙草之稻光',
@@ -82,6 +83,7 @@ export const LIMITED_FIVE_WEAPONS: readonly string[] = [
   '星鹫赤羽',
   '黎明破晓之史',
   '霜结的誓金枝',
+  '银昼',
 ]
 
 /** 限定四星同样只在被选为武器池 UP 时出现，不进常驻四星池，也不进角色池。 */
@@ -113,6 +115,7 @@ export const LIMITED_FOUR_WEAPONS: readonly string[] = [
   '新枝',
   '凝雪沉心',
   '柔风游弦',
+  '桑风游弦',
 ]
 
 export const WEAPON_TYPES: Readonly<Record<string, string>> = {
@@ -146,6 +149,7 @@ export const WEAPON_TYPES: Readonly<Record<string, string>> = {
   焚曜千阳: '双手剑',
   狼的武功歌: '双手剑',
   超越之匙: '双手剑',
+  春潮: '双手剑',
   和璞鸢: '长柄武器',
   天空之脊: '长柄武器',
   贯虹之槊: '长柄武器',
@@ -192,6 +196,7 @@ export const WEAPON_TYPES: Readonly<Record<string, string>> = {
   星鹫赤羽: '弓',
   黎明破晓之史: '弓',
   霜结的誓金枝: '弓',
+  银昼: '弓',
   匣里龙吟: '单手剑',
   祭礼剑: '单手剑',
   笛剑: '单手剑',
@@ -237,12 +242,13 @@ export const WEAPON_TYPES: Readonly<Record<string, string>> = {
   测距规: '弓',
   缀花之翎: '弓',
   柔风游弦: '弓',
+  桑风游弦: '弓',
 }
 
 export const defaultWeaponPool: WeaponPoolConfig = {
   eventName: '神铸赋形',
-  upFives: ['朏魄含光', '霜结的誓金枝'],
-  upFours: ['便携动力锯', '测距规', '祭礼剑', '西风长枪', '昭心'],
+  upFives: ['银昼', '春潮'],
+  upFours: ['桑风游弦', '匣里龙吟', '雨裁', '西风长枪', '祭礼残章'],
   charted: null,
 }
 
