@@ -66,7 +66,7 @@ function testEarlyBranches(): void {
 
   const radiance = pullOnce(createWishState(), pool, scripted([0, 0]))
   assert(radiance.result.fiveKind === 'radiance', '极低随机数应触发捕获明光')
-  assert(radiance.result.name === '兹白', '捕获明光应给出 UP')
+  assert(radiance.result.name === '安娜丝塔夏', '捕获明光应给出 UP')
   assert(radiance.state.radianceStreak === 0, '捕获明光后连歪计数应清零')
   assert(radiance.result.pity === 1, '第一抽五星间隔应为 1')
 
@@ -79,7 +79,7 @@ function testEarlyBranches(): void {
   assert(lost.state.fiveGuaranteed, '歪之后应进入大保底')
   const guaranteed = pullOnce(lost.state, pool, scripted([0, 0]))
   assert(guaranteed.result.fiveKind === 'guaranteed', '大保底应直接给 UP，且不消耗捕获明光')
-  assert(guaranteed.result.name === '兹白', '大保底角色应为 UP')
+  assert(guaranteed.result.name === '安娜丝塔夏', '大保底角色应为 UP')
   assert(guaranteed.state.radianceStreak === 1, '大保底不应清掉连歪计数')
 
   let fourState = createWishState()
@@ -173,11 +173,11 @@ function testConstellationCap(): void {
   for (let copy = 0; copy < 8; copy += 1) {
     const step = pullOnce(state, pool, () => 0)
     state = step.state
-    assert(step.result.name === '兹白', '满命测试应一直抽到兹白')
-    assert(step.result.constellation === Math.min(copy, 6), `第 ${copy + 1} 个兹白的命座不对`)
-    assert(step.result.masterless === (copy === 7), `第 ${copy + 1} 个兹白的无主的命星标记不对`)
+    assert(step.result.name === '安娜丝塔夏', '满命测试应一直抽到安娜丝塔夏')
+    assert(step.result.constellation === Math.min(copy, 6), `第 ${copy + 1} 个安娜丝塔夏的命座不对`)
+    assert(step.result.masterless === (copy === 7), `第 ${copy + 1} 个安娜丝塔夏的无主的命星标记不对`)
   }
-  const owned = state.owned.find((item) => item.name === '兹白')
+  const owned = state.owned.find((item) => item.name === '安娜丝塔夏')
   assert(owned?.constellation === 6, '仓库中的命座应停在 6')
   assert(state.masterless === 1, '超过 6 命后应有 1 枚无主的命星')
   assert(state.records[7]?.masterless === true, '历史里第 8 个五星应标出无主的命星')
@@ -283,9 +283,11 @@ function testBuiltinTitles(): void {
   assert(tartaglia?.eventName === '暂别冬都' && tartaglia.title === '「公子」' && tartaglia.element === '水', '达达利亚应保留卡池名和称号引号')
   const escoffier = catalog.fives.find((item) => item.name === '爱可菲')
   assert(escoffier?.eventName === '莓色香颂' && escoffier.title === '明绚千韵' && escoffier.element === '冰', '爱可菲称号应为明绚千韵')
-  assert(catalog.fives.length === 61, '限定五星记录数量')
-  assert(defaultPool.upFive.name === '兹白', '默认五星 UP 应为兹白')
-  assert(defaultPool.upFours.map((item) => item.name).join(',') === '叶洛亚,爱诺,凝光', '默认四星 UP 应为叶洛亚、爱诺、凝光')
+  assert(catalog.fives.length === 63, '限定五星记录数量')
+  assert(defaultPool.upFive.name === '安娜丝塔夏', '默认五星 UP 应为安娜丝塔夏')
+  assert(defaultPool.upFive.title === '霜冕昭苏' && defaultPool.upFive.element === '冰', '安娜丝塔夏应为霜冕昭苏 · 冰')
+  assert(defaultPool.eventName === '极夜初晓时', '默认活动名称应为极夜初晓时')
+  assert(defaultPool.upFours.map((item) => `${item.name}:${item.title}:${item.element}`).join(',') === '阿罗夏:疾掠弋缇:雷,莱依拉:绮思晚星:冰,砂糖:无害甜度:风', '默认四星 UP 应为阿罗夏、莱依拉、砂糖')
   const illuga = catalog.fours.find((item) => item.name === '叶洛亚')
   assert(illuga?.title === '魇夜燃芯' && illuga.element === '岩', '叶洛亚称号应为魇夜燃芯')
   const stale = mergeCatalog({ fives: [], fours: [{ name: '叶洛亚', title: '魇夜燃心', element: '岩' }] })

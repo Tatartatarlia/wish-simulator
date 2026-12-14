@@ -66,6 +66,8 @@ export const DEFAULT_FIVE_PROFILES: readonly FiveProfile[] = [
   { name: '薇斯纳', eventName: '煦风欢舞时', title: '雪宴之锋', element: '风' },
   { name: '沃雅妮莎', eventName: '涌浪叙歌', title: '幽歌萦渊', element: '水' },
   { name: '米提亚', eventName: '万序衍盈', title: '列律名虚', element: '雷' },
+  { name: '安娜丝塔夏', eventName: '极夜初晓时', title: '霜冕昭苏', element: '冰' },
+  { name: '达妮卡', eventName: '奉星执仪', title: '冬宫侍影', element: '雷' },
 ]
 
 export const DEFAULT_FOUR_PROFILES: readonly FourProfile[] = [
